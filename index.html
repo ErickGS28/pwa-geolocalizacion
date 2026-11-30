@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Geolocalización PWA</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+  <header>
+    <h1>Geolocalización</h1>
+    <button id="btn-instalar" type="button" hidden>Instalar App</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Mi ubicación</h2>
+      <p id="mensaje-estado" role="status">Aún no se ha adjuntado ubicación.</p>
+
+      <button id="btn-ubicacion" type="button">Adjuntar mi ubicación</button>
+
+      <!-- Pre-permiso: se muestra antes del diálogo nativo -->
+      <div id="aviso-permiso" class="aviso" hidden>
+        <h3>¿Por qué necesitamos tu ubicación?</h3>
+        <p>Usaremos tus coordenadas solo para adjuntarlas a tu reporte. No se envían a ningún servidor.</p>
+        <button id="btn-confirmar-permiso" type="button">Aceptar y compartir ubicación</button>
+      </div>
+
+      <!-- Resultado con indicador de precisión -->
+      <div id="resultado" hidden>
+        <p>Latitud: <strong id="dato-lat"></strong></p>
+        <p>Longitud: <strong id="dato-lon"></strong></p>
+        <p>Precisión: <strong id="dato-precision"></strong> m</p>
+        <p id="etiqueta-precision" class="etiqueta"></p>
+      </div>
+
+      <!-- Plan B: selector manual de zona -->
+      <div id="zona-manual" class="aviso" hidden>
+        <h3>Elige tu zona manualmente</h3>
+        <p id="ayuda-permiso" hidden>Para reactivar el permiso: toca el candado junto a la dirección del sitio, entra a Permisos y cambia Ubicación a Permitir. En iPhone: Ajustes &gt; Safari (o la app instalada) &gt; Ubicación.</p>
+        <select id="select-zona">
+          <option value="">-- Selecciona una zona --</option>
+          <option value="Centro">Centro</option>
+          <option value="Norte">Norte</option>
+          <option value="Sur">Sur</option>
+          <option value="Oriente">Oriente</option>
+          <option value="Poniente">Poniente</option>
+        </select>
+      </div>
+    </section>
+  </main>
+
+  <footer>Desarrollado por Erick García Salgado</footer>
+
+  <!-- geo-helper.js debe cargar antes que app.js -->
+  <script src="./geo-helper.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
